@@ -1,0 +1,11 @@
+{
+  "meta.title": "Tree",
+  "meta.description": "Expandable and selectable hierarchical data.",
+  "props.nodes": "Root nodes.",
+  "props.expandedKeys": "Expanded keys.",
+  "props.selectedKey": "Selected key.",
+  "props.label": "Accessible name.",
+  "events.update:expandedKeys": "Emitted when expansion changes.",
+  "events.select": "Emitted when a node is selected.",
+  "examples.BasicDemo": "Basic usage"
+}

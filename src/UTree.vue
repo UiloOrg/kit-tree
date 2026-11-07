@@ -1,0 +1,141 @@
+<script setup lang="ts">
+import { computed } from 'vue';
+
+import type { Emits, Props, TreeNode } from './tree.types';
+
+const props = withDefaults(defineProps<Props>(), {
+  nodes: () => [],
+  expandedKeys: () => [],
+  selectedKey: '',
+  label: '',
+});
+const emit = defineEmits<Emits>();
+
+interface FlatNode {
+  node: TreeNode;
+  depth: number;
+  hasChildren: boolean;
+  expanded: boolean;
+}
+
+const expanded = computed(() => new Set(props.expandedKeys));
+
+const flat = computed(() => {
+  const out: FlatNode[] = [];
+  const walk = (nodes: TreeNode[], depth: number): void => {
+    for (const node of nodes) {
+      const hasChildren = Boolean(node.children?.length);
+      const isExpanded = expanded.value.has(node.key);
+      out.push({ node, depth, hasChildren, expanded: isExpanded });
+      if (hasChildren && isExpanded) walk(node.children!, depth + 1);
+    }
+  };
+  walk(props.nodes, 1);
+  return out;
+});
+
+const toggle = (node: TreeNode): void => {
+  const next = new Set(expanded.value);
+  if (next.has(node.key)) next.delete(node.key);
+  else next.add(node.key);
+  emit('update:expandedKeys', [...next]);
+};
+
+const select = (node: TreeNode): void => {
+  if (node.disabled) return;
+  emit('select', node.key);
+};
+</script>
+
+<template>
+  <ul class="u-tree" role="tree" :aria-label="label || undefined">
+    <li
+      v-for="entry in flat"
+      :key="entry.node.key"
+      class="u-tree__item"
+      :class="{ 'is-selected': entry.node.key === selectedKey, 'is-disabled': entry.node.disabled }"
+      role="treeitem"
+      :aria-level="entry.depth"
+      :aria-expanded="entry.hasChildren ? entry.expanded : undefined"
+      :aria-selected="entry.node.key === selectedKey || undefined"
+      :style="{ paddingLeft: `${(entry.depth - 1) * 16 + 8}px` }"
+    >
+      <button
+        v-if="entry.hasChildren"
+        type="button"
+        class="u-tree__toggle"
+        :aria-label="entry.expanded ? '−' : '+'"
+        @click.stop="toggle(entry.node)"
+      >
+        {{ entry.expanded ? '−' : '+' }}
+      </button>
+      <span v-else class="u-tree__spacer" aria-hidden="true" />
+      <button
+        type="button"
+        class="u-tree__label"
+        :disabled="entry.node.disabled"
+        @click="select(entry.node)"
+      >
+        {{ entry.node.label }}
+      </button>
+    </li>
+  </ul>
+</template>
+
+<style scoped>
+.u-tree {
+  margin: 0;
+  padding: var(--uilo-space-1);
+  list-style: none;
+}
+
+.u-tree__item {
+  display: flex;
+  align-items: center;
+  gap: var(--uilo-space-1);
+  border-radius: var(--uilo-radius-sm);
+  font-size: var(--uilo-font-size-13);
+}
+
+.u-tree__item.is-selected {
+  background: var(--uilo-color-bg-accent);
+}
+
+.u-tree__item.is-disabled {
+  color: var(--uilo-color-text-disabled);
+}
+
+.u-tree__toggle,
+.u-tree__label {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+
+.u-tree__toggle {
+  width: 16px;
+  color: var(--uilo-color-text-secondary);
+}
+
+.u-tree__spacer {
+  width: 16px;
+}
+
+.u-tree__label {
+  flex: 1;
+  padding: var(--uilo-space-1) var(--uilo-space-2);
+  text-align: left;
+}
+
+.u-tree__label:disabled {
+  cursor: not-allowed;
+}
+
+.u-tree__label:focus-visible,
+.u-tree__toggle:focus-visible {
+  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
+  outline-offset: var(--uilo-focus-ring-offset);
+}
+</style>
