@@ -6,7 +6,6 @@ Expandable and selectable hierarchical data.
 
 - Category：Data Display
 - Since：0.1.0
-- Docs：[tree](../../../docs/en/components/tree.md)
 
 ## Install
 
@@ -47,19 +46,19 @@ const nodes = [
 
 ### Props
 
-| Prop            | Type         | Default | Description      |
-| --------------- | ------------ | ------- | ---------------- |
-| `nodes?`        | `TreeNode[]` | `—`     | Root nodes.      |
-| `expandedKeys?` | `string[]`   | `—`     | Expanded keys.   |
-| `selectedKey?`  | `string`     | `—`     | Selected key.    |
-| `label?`        | `string`     | `—`     | Accessible name. |
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `nodes?` | `TreeNode[]` | `—` | Root nodes. |
+| `expandedKeys?` | `string[]` | `—` | Expanded keys. |
+| `selectedKey?` | `string` | `—` | Selected key. |
+| `label?` | `string` | `—` | Accessible name. |
 
 ### Events
 
-| Event                 | Payload            | Description                      |
-| --------------------- | ------------------ | -------------------------------- |
-| `update:expandedKeys` | `[keys: string[]]` | Emitted when expansion changes.  |
-| `select`              | `[key: string]`    | Emitted when a node is selected. |
+| Event | Payload | Description |
+| --- | --- | --- |
+| `update:expandedKeys` | `[keys: string[]]` | Emitted when expansion changes. |
+| `select` | `[key: string]` | Emitted when a node is selected. |
 
 ## Examples
 
