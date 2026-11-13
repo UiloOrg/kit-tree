@@ -24,10 +24,11 @@ const flat = computed(() => {
   const out: FlatNode[] = [];
   const walk = (nodes: TreeNode[], depth: number): void => {
     for (const node of nodes) {
-      const hasChildren = Boolean(node.children?.length);
+      const children = node.children ?? [];
+      const hasChildren = children.length > 0;
       const isExpanded = expanded.value.has(node.key);
       out.push({ node, depth, hasChildren, expanded: isExpanded });
-      if (hasChildren && isExpanded) walk(node.children!, depth + 1);
+      if (hasChildren && isExpanded) walk(children, depth + 1);
     }
   };
   walk(props.nodes, 1);
