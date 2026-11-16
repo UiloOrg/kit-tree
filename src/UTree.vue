@@ -51,7 +51,7 @@ const select = (node: TreeNode): void => {
 </script>
 
 <template>
-  <ul class="u-tree" role="tree" :aria-label="label || undefined">
+  <ul class="u-tree" role="tree" v-bind="label ? { 'aria-label': label } : {}">
     <li
       v-for="entry in flat"
       :key="entry.node.key"
@@ -60,7 +60,7 @@ const select = (node: TreeNode): void => {
       role="treeitem"
       :aria-level="entry.depth"
       :aria-expanded="entry.hasChildren ? entry.expanded : undefined"
-      :aria-selected="entry.node.key === selectedKey || undefined"
+      v-bind="entry.node.key === selectedKey ? { 'aria-selected': 'true' } : {}"
       :style="{ paddingLeft: `${(entry.depth - 1) * 16 + 8}px` }"
     >
       <button
