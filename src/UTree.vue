@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useUiloLocale } from '@uilo/kit-config';
 import { computed } from 'vue';
 
 import type { Emits, Props, TreeNode } from './tree.types';
@@ -10,6 +11,7 @@ const props = withDefaults(defineProps<Props>(), {
   label: '',
 });
 const emit = defineEmits<Emits>();
+const { locale } = useUiloLocale();
 
 interface FlatNode {
   node: TreeNode;
@@ -65,7 +67,7 @@ const select = (node: TreeNode): void => {
         v-if="entry.hasChildren"
         type="button"
         class="u-tree__toggle"
-        :aria-label="entry.expanded ? '−' : '+'"
+        :aria-label="entry.expanded ? locale.tree.collapse : locale.tree.expand"
         @click.stop="toggle(entry.node)"
       >
         {{ entry.expanded ? '−' : '+' }}

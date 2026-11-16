@@ -6,17 +6,12 @@ Expandable and selectable hierarchical data.
 
 - Category：Data Display
 - Since：0.1.0
+- Repository：[UiloOrg/kit-tree](https://github.com/UiloOrg/kit-tree)
 
 ## Install
 
 ```bash
 pnpm add @uilo/kit-tree
-```
-
-Import styles：
-
-```ts
-import '@uilo/kit-tree/style.css';
 ```
 
 ## Usage
@@ -42,6 +37,10 @@ const nodes = [
 </template>
 ```
 
+## Examples
+
+- `BasicDemo.en-US.vue`: Basic usage
+
 ## API
 
 ### Props
@@ -59,7 +58,3 @@ const nodes = [
 | --------------------- | ------------------ | -------------------------------- |
 | `update:expandedKeys` | `[keys: string[]]` | Emitted when expansion changes.  |
 | `select`              | `[key: string]`    | Emitted when a node is selected. |
-
-## Examples
-
-- `BasicDemo.en-US.vue`: Basic usage

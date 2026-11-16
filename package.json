@@ -34,6 +34,9 @@
     "docs:gen": "uilo-docs --root . --standalone && prettier --write README.md README.en.md",
     "test:e2e": "playwright test"
   },
+  "dependencies": {
+    "@uilo/kit-config": "^0.1.0"
+  },
   "peerDependencies": {
     "vue": "^3.5.0"
   },

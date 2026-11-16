@@ -6,17 +6,12 @@
 
 - 分类：数据展示
 - 起始版本：0.1.0
+- 仓库：[UiloOrg/kit-tree](https://github.com/UiloOrg/kit-tree)
 
 ## 安装
 
 ```bash
 pnpm add @uilo/kit-tree
-```
-
-按需引入样式：
-
-```ts
-import '@uilo/kit-tree/style.css';
 ```
 
 ## 使用
@@ -42,6 +37,10 @@ const nodes = [
 </template>
 ```
 
+## 示例
+
+- `BasicDemo.vue`：基础用法
+
 ## API
 
 ### 属性
@@ -59,7 +58,3 @@ const nodes = [
 | --------------------- | ------------------ | -------------- |
 | `update:expandedKeys` | `[keys: string[]]` | 展开状态变化。 |
 | `select`              | `[key: string]`    | 选中节点。     |
-
-## 示例
-
-- `BasicDemo.vue`：基础用法
