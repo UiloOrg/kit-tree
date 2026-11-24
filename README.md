@@ -1,6 +1,8 @@
 # UTree 树
 
-> 自动生成，请修改 `src/*.types.ts` 的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+简体中文 | [English](https://github.com/UiloOrg/kit-tree/blob/main/README.en.md)
+
+> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
 
 层级数据的展开与选择。
 
@@ -58,3 +60,16 @@ const nodes = [
 | --------------------- | ------------------ | -------------- |
 | `update:expandedKeys` | `[keys: string[]]` | 展开状态变化。 |
 | `select`              | `[key: string]`    | 选中节点。     |
+
+### 类型定义
+
+#### `TreeNode`
+
+树节点。
+
+| 字段        | 类型         | 默认值  | 说明       |
+| ----------- | ------------ | ------- | ---------- |
+| `key`       | `string`     | `—`     | 唯一键。   |
+| `label`     | `string`     | `—`     | 可见文本。 |
+| `children?` | `TreeNode[]` | `—`     | 子节点。   |
+| `disabled?` | `boolean`    | `false` | 是否禁用。 |

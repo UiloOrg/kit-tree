@@ -1,6 +1,8 @@
 # UTree Tree
 
-> Auto-generated. Edit TSDoc in `src/*.types.ts` or `src/meta.ts`, then run `pnpm docs:gen`.
+[简体中文](https://github.com/UiloOrg/kit-tree/blob/main/README.md) | English
+
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
 Expandable and selectable hierarchical data.
 
@@ -58,3 +60,16 @@ const nodes = [
 | --------------------- | ------------------ | -------------------------------- |
 | `update:expandedKeys` | `[keys: string[]]` | Emitted when expansion changes.  |
 | `select`              | `[key: string]`    | Emitted when a node is selected. |
+
+### Type definitions
+
+#### `TreeNode`
+
+树节点。
+
+| Field       | Type         | Default | Description |
+| ----------- | ------------ | ------- | ----------- |
+| `key`       | `string`     | `—`     | 唯一键。    |
+| `label`     | `string`     | `—`     | 可见文本。  |
+| `children?` | `TreeNode[]` | `—`     | 子节点。    |
+| `disabled?` | `boolean`    | `false` | 是否禁用。  |
