@@ -1,22 +1,22 @@
-# UTree 树
+# UTree Tree
 
-简体中文 | [English](https://github.com/UiloOrg/kit-tree/blob/main/README.en.md)
+English | [简体中文](https://github.com/UiloOrg/kit-tree/blob/main/README.zh-CN.md)
 
-> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
-层级数据的展开与选择。
+Expandable and selectable hierarchical data.
 
-- 分类：数据展示
-- 起始版本：0.1.0
-- 仓库：[UiloOrg/kit-tree](https://github.com/UiloOrg/kit-tree)
+- Category：Data Display
+- Since：0.1.0
+- Repository：[UiloOrg/kit-tree](https://github.com/UiloOrg/kit-tree)
 
-## 安装
+## Install
 
 ```bash
 pnpm add @uilo/kit-tree
 ```
 
-## 使用
+## Usage
 
 ```vue
 <script setup lang="ts">
@@ -28,48 +28,48 @@ const expanded = ref(['root']);
 const nodes = [
   {
     key: 'root',
-    label: '根节点',
-    children: [{ key: 'child', label: '子节点' }],
+    label: 'Root',
+    children: [{ key: 'child', label: 'Child' }],
   },
 ];
 </script>
 
 <template>
-  <UTree v-model:expanded-keys="expanded" :nodes="nodes" label="目录" />
+  <UTree v-model:expanded-keys="expanded" :nodes="nodes" label="Outline" />
 </template>
 ```
 
-## 示例
+## Examples
 
-- `BasicDemo.vue`：基础用法
+- `BasicDemo.en-US.vue`: Basic usage
 
 ## API
 
-### 属性
+### Props
 
-| 属性            | 类型         | 默认值 | 说明           |
-| --------------- | ------------ | ------ | -------------- |
-| `nodes?`        | `TreeNode[]` | `—`    | 根节点。       |
-| `expandedKeys?` | `string[]`   | `—`    | 展开的节点键。 |
-| `selectedKey?`  | `string`     | `—`    | 选中的节点键。 |
-| `label?`        | `string`     | `—`    | 可访问名称。   |
+| Prop            | Type         | Default | Description      |
+| --------------- | ------------ | ------- | ---------------- |
+| `nodes?`        | `TreeNode[]` | `—`     | Root nodes.      |
+| `expandedKeys?` | `string[]`   | `—`     | Expanded keys.   |
+| `selectedKey?`  | `string`     | `—`     | Selected key.    |
+| `label?`        | `string`     | `—`     | Accessible name. |
 
-### 事件
+### Events
 
-| 事件                  | 参数               | 说明           |
-| --------------------- | ------------------ | -------------- |
-| `update:expandedKeys` | `[keys: string[]]` | 展开状态变化。 |
-| `select`              | `[key: string]`    | 选中节点。     |
+| Event                 | Payload            | Description                      |
+| --------------------- | ------------------ | -------------------------------- |
+| `update:expandedKeys` | `[keys: string[]]` | Emitted when expansion changes.  |
+| `select`              | `[key: string]`    | Emitted when a node is selected. |
 
-### 类型定义
+### Type definitions
 
 #### `TreeNode`
 
 树节点。
 
-| 字段        | 类型         | 默认值  | 说明       |
-| ----------- | ------------ | ------- | ---------- |
-| `key`       | `string`     | `—`     | 唯一键。   |
-| `label`     | `string`     | `—`     | 可见文本。 |
-| `children?` | `TreeNode[]` | `—`     | 子节点。   |
-| `disabled?` | `boolean`    | `false` | 是否禁用。 |
+| Field       | Type         | Default | Description |
+| ----------- | ------------ | ------- | ----------- |
+| `key`       | `string`     | `—`     | 唯一键。    |
+| `label`     | `string`     | `—`     | 可见文本。  |
+| `children?` | `TreeNode[]` | `—`     | 子节点。    |
+| `disabled?` | `boolean`    | `false` | 是否禁用。  |
