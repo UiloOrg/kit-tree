@@ -1,6 +1,6 @@
 {
   "name": "@uilo/kit-tree",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Uilo base-vue 树组件",
   "type": "module",
   "main": "./dist/index.js",
@@ -80,5 +80,9 @@
   "publishConfig": {
     "registry": "http://localhost:4873",
     "access": "restricted"
+  },
+  "uilo": {
+    "name": "UTree",
+    "since": "0.1.0"
   }
 }
