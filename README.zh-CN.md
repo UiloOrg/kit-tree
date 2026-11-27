@@ -9,6 +9,7 @@
 - 分类：数据展示
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-tree](https://github.com/UiloOrg/kit-tree)
+- 文档：[uilo.dev/zh-CN/components/tree](https://uilo.dev/zh-CN/components/tree)
 
 ## 安装
 
@@ -17,6 +18,12 @@ pnpm add @uilo/kit-tree
 ```
 
 ## 使用
+
+```ts
+import { UTree } from '@uilo/kit-tree';
+```
+
+## 示例
 
 ```vue
 <script setup lang="ts">
@@ -38,10 +45,6 @@ const nodes = [
   <UTree v-model:expanded-keys="expanded" :nodes="nodes" label="目录" />
 </template>
 ```
-
-## 示例
-
-- `BasicDemo.vue`：基础用法
 
 ## API
 

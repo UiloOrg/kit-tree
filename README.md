@@ -9,6 +9,7 @@ Expandable and selectable hierarchical data.
 - Category：Data Display
 - Since：0.1.0
 - Repository：[UiloOrg/kit-tree](https://github.com/UiloOrg/kit-tree)
+- Documentation：[uilo.dev/components/tree](https://uilo.dev/components/tree)
 
 ## Install
 
@@ -17,6 +18,12 @@ pnpm add @uilo/kit-tree
 ```
 
 ## Usage
+
+```ts
+import { UTree } from '@uilo/kit-tree';
+```
+
+## Examples
 
 ```vue
 <script setup lang="ts">
@@ -38,10 +45,6 @@ const nodes = [
   <UTree v-model:expanded-keys="expanded" :nodes="nodes" label="Outline" />
 </template>
 ```
-
-## Examples
-
-- `BasicDemo.en-US.vue`: Basic usage
 
 ## API
 
@@ -65,11 +68,11 @@ const nodes = [
 
 #### `TreeNode`
 
-树节点。
+Tree node.
 
-| Field       | Type         | Default | Description |
-| ----------- | ------------ | ------- | ----------- |
-| `key`       | `string`     | `—`     | 唯一键。    |
-| `label`     | `string`     | `—`     | 可见文本。  |
-| `children?` | `TreeNode[]` | `—`     | 子节点。    |
-| `disabled?` | `boolean`    | `false` | 是否禁用。  |
+| Field       | Type         | Default | Description       |
+| ----------- | ------------ | ------- | ----------------- |
+| `key`       | `string`     | `—`     | Unique key.       |
+| `label`     | `string`     | `—`     | Visible text.     |
+| `children?` | `TreeNode[]` | `—`     | Child nodes.      |
+| `disabled?` | `boolean`    | `false` | Whether disabled. |

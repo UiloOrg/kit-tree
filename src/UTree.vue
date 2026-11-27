@@ -1,14 +1,27 @@
 <script lang="ts">
-/** 树节点。 */
+/**
+ * 树节点。
+ * @en Tree node.
+ */
 export interface TreeNode {
-  /** 唯一键。 */
+  /**
+   * 唯一键。
+   * @en Unique key.
+   */
   key: string;
-  /** 可见文本。 */
+  /**
+   * 可见文本。
+   * @en Visible text.
+   */
   label: string;
-  /** 子节点。 */
+  /**
+   * 子节点。
+   * @en Child nodes.
+   */
   children?: TreeNode[];
   /**
    * 是否禁用。
+   * @en Whether disabled.
    * @default false
    */
   disabled?: boolean;
