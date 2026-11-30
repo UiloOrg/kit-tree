@@ -1,4 +1,8 @@
 {
   "meta.title": "树",
-  "meta.description": "层级数据的展开与选择。"
+  "meta.description": "层级数据的展开、选择与勾选，支持父子联动、键盘导航、空状态与自定义节点。",
+  "examples.BasicDemo": "基础用法",
+  "examples.ControlledDemo": "受控展开与选择",
+  "examples.CheckableDemo": "复选与联动",
+  "examples.StatesDemo": "自定义节点与空态"
 }

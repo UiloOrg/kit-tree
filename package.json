@@ -35,9 +35,10 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@uilo/kit-checkbox": "^0.1.1",
     "@uilo/kit-config": "^0.1.1",
-    "@uilo/kit-tokens": "^0.1.1",
-    "@uilo/kit-style": "^0.1.0"
+    "@uilo/kit-style": "^0.1.0",
+    "@uilo/kit-tokens": "^0.1.1"
   },
   "peerDependencies": {
     "vue": "^3.5.0"
@@ -82,6 +83,12 @@
   },
   "uilo": {
     "name": "UTree",
-    "since": "0.1.0"
+    "since": "0.1.0",
+    "examplesOrder": [
+      "BasicDemo",
+      "ControlledDemo",
+      "CheckableDemo",
+      "StatesDemo"
+    ]
   }
 }
