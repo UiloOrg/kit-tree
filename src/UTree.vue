@@ -105,10 +105,10 @@ export interface Slots {
 
 <script setup lang="ts">
 import { UCheckbox } from '@uilo/kit-checkbox';
-import { useUiloLocale } from '@uilo/kit-config';
+import { useUiloLocale, useComponentProps } from '@uilo/kit-config';
 import { computed, nextTick, ref, watch } from 'vue';
 
-const props = withDefaults(defineProps<Props>(), {
+const rawProps = withDefaults(defineProps<Props>(), {
   nodes: () => [],
   defaultExpandedKeys: () => [],
   defaultExpandAll: false,
@@ -121,6 +121,7 @@ const props = withDefaults(defineProps<Props>(), {
   label: '',
 });
 const emit = defineEmits<Emits>();
+const props = useComponentProps('UTree', rawProps);
 const { locale } = useUiloLocale();
 defineSlots<Slots>();
 
@@ -156,8 +157,8 @@ watch(
   },
   { deep: true },
 );
-const expandedKeys = computed(() => props.expandedKeys ?? innerExpanded.value);
-const expanded = computed(() => new Set(expandedKeys.value));
+const resolvedExpandedKeys = computed(() => props.expandedKeys ?? innerExpanded.value);
+const expanded = computed(() => new Set(resolvedExpandedKeys.value));
 
 const innerSelected = ref(props.defaultSelectedKey);
 watch(
@@ -166,7 +167,7 @@ watch(
     if (value !== undefined) innerSelected.value = value;
   },
 );
-const selectedKey = computed(() => props.selectedKey ?? innerSelected.value);
+const resolvedSelectedKey = computed(() => props.selectedKey ?? innerSelected.value);
 
 const innerChecked = ref<string[]>([...props.defaultCheckedKeys]);
 watch(
@@ -176,8 +177,8 @@ watch(
   },
   { deep: true },
 );
-const checkedKeys = computed(() => props.checkedKeys ?? innerChecked.value);
-const checked = computed(() => new Set(checkedKeys.value));
+const resolvedCheckedKeys = computed(() => props.checkedKeys ?? innerChecked.value);
+const checked = computed(() => new Set(resolvedCheckedKeys.value));
 
 const flat = computed<FlatNode[]>(() => {
   const out: FlatNode[] = [];
@@ -204,7 +205,8 @@ const tabbableKey = computed(() => {
   if (focusKey.value && flat.value.some((item) => item.node.key === focusKey.value)) {
     return focusKey.value;
   }
-  if (flat.value.some((item) => item.node.key === selectedKey.value)) return selectedKey.value;
+  if (flat.value.some((item) => item.node.key === resolvedSelectedKey.value))
+    return resolvedSelectedKey.value;
   return flat.value[0]?.node.key ?? '';
 });
 
@@ -225,7 +227,7 @@ const toggle = (node: TreeNode): void => {
 
 const select = (node: TreeNode): void => {
   if (node.disabled) return;
-  if (selectedKey.value !== node.key) {
+  if (resolvedSelectedKey.value !== node.key) {
     if (props.selectedKey === undefined) innerSelected.value = node.key;
     emit('update:selectedKey', node.key);
   }
@@ -356,14 +358,14 @@ const onKeydown = (item: FlatNode, event: KeyboardEvent): void => {
       :ref="(element) => setItemRef(entry.node.key, element as Element | null)"
       class="u-tree__item"
       :class="{
-        'is-selected': entry.node.key === selectedKey,
+        'is-selected': entry.node.key === resolvedSelectedKey,
         'is-disabled': entry.node.disabled,
         'is-checked': checkable && isChecked(entry.node),
       }"
       role="treeitem"
       :aria-level="entry.depth"
       :aria-expanded="entry.hasChildren ? entry.expanded : undefined"
-      :aria-selected="entry.node.key === selectedKey ? 'true' : 'false'"
+      :aria-selected="entry.node.key === resolvedSelectedKey ? 'true' : 'false'"
       :aria-disabled="entry.node.disabled ? 'true' : undefined"
       :tabindex="entry.node.key === tabbableKey ? 0 : -1"
       :style="{ paddingLeft: `${(entry.depth - 1) * indent + 8}px` }"
@@ -406,7 +408,7 @@ const onKeydown = (item: FlatNode, event: KeyboardEvent): void => {
           :node="entry.node"
           :depth="entry.depth"
           :expanded="entry.expanded"
-          :selected="entry.node.key === selectedKey"
+          :selected="entry.node.key === resolvedSelectedKey"
           :checked="isChecked(entry.node)"
         >
           {{ entry.node.label }}

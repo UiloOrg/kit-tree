@@ -331,19 +331,19 @@ const nodes: TreeNode[] = [
 
 | 属性                   | 类型         | 默认值  | 说明                       |
 | ---------------------- | ------------ | ------- | -------------------------- |
-| `nodes?`               | `TreeNode[]` | `—`     | 根节点。                   |
+| `nodes?`               | `TreeNode[]` | `[]`    | 根节点。                   |
 | `expandedKeys?`        | `string[]`   | `—`     | 展开的节点键；传入时受控。 |
-| `defaultExpandedKeys?` | `string[]`   | `—`     | 默认展开的节点键。         |
+| `defaultExpandedKeys?` | `string[]`   | `[]`    | 默认展开的节点键。         |
 | `defaultExpandAll?`    | `boolean`    | `false` | 默认展开全部节点。         |
 | `selectedKey?`         | `string`     | `—`     | 选中的节点键；传入时受控。 |
-| `defaultSelectedKey?`  | `string`     | `—`     | 默认选中的节点键。         |
+| `defaultSelectedKey?`  | `string`     | `''`    | 默认选中的节点键。         |
 | `checkable?`           | `boolean`    | `false` | 显示复选框。               |
 | `checkedKeys?`         | `string[]`   | `—`     | 勾选的节点键；传入时受控。 |
-| `defaultCheckedKeys?`  | `string[]`   | `—`     | 默认勾选的节点键。         |
+| `defaultCheckedKeys?`  | `string[]`   | `[]`    | 默认勾选的节点键。         |
 | `checkStrictly?`       | `boolean`    | `false` | 勾选不联动父子节点。       |
 | `indent?`              | `number`     | `16`    | 每级缩进像素。             |
-| `emptyText?`           | `string`     | `—`     | 空数据文案。               |
-| `label?`               | `string`     | `—`     | 可访问名称。               |
+| `emptyText?`           | `string`     | `''`    | 空数据文案。               |
+| `label?`               | `string`     | `''`    | 可访问名称。               |
 
 ### 事件
 

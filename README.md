@@ -331,19 +331,19 @@ const nodes: TreeNode[] = [
 
 | Prop                   | Type         | Default | Description                               |
 | ---------------------- | ------------ | ------- | ----------------------------------------- |
-| `nodes?`               | `TreeNode[]` | `—`     | Root nodes.                               |
+| `nodes?`               | `TreeNode[]` | `[]`    | Root nodes.                               |
 | `expandedKeys?`        | `string[]`   | `—`     | Expanded keys; controlled when provided.  |
-| `defaultExpandedKeys?` | `string[]`   | `—`     | Default expanded keys.                    |
+| `defaultExpandedKeys?` | `string[]`   | `[]`    | Default expanded keys.                    |
 | `defaultExpandAll?`    | `boolean`    | `false` | Expand all nodes by default.              |
 | `selectedKey?`         | `string`     | `—`     | Selected key; controlled when provided.   |
-| `defaultSelectedKey?`  | `string`     | `—`     | Default selected key.                     |
+| `defaultSelectedKey?`  | `string`     | `''`    | Default selected key.                     |
 | `checkable?`           | `boolean`    | `false` | Show checkboxes.                          |
 | `checkedKeys?`         | `string[]`   | `—`     | Checked keys; controlled when provided.   |
-| `defaultCheckedKeys?`  | `string[]`   | `—`     | Default checked keys.                     |
+| `defaultCheckedKeys?`  | `string[]`   | `[]`    | Default checked keys.                     |
 | `checkStrictly?`       | `boolean`    | `false` | Check nodes without parent-child linkage. |
 | `indent?`              | `number`     | `16`    | Indent in pixels per level.               |
-| `emptyText?`           | `string`     | `—`     | Empty text.                               |
-| `label?`               | `string`     | `—`     | Accessible name.                          |
+| `emptyText?`           | `string`     | `''`    | Empty text.                               |
+| `label?`               | `string`     | `''`    | Accessible name.                          |
 
 ### Events
 
