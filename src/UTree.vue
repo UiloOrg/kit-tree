@@ -368,7 +368,9 @@ const onKeydown = (item: FlatNode, event: KeyboardEvent): void => {
       :aria-selected="entry.node.key === resolvedSelectedKey ? 'true' : 'false'"
       :aria-disabled="entry.node.disabled ? 'true' : undefined"
       :tabindex="entry.node.key === tabbableKey ? 0 : -1"
-      :style="{ paddingLeft: `${(entry.depth - 1) * indent + 8}px` }"
+      :style="{
+        paddingLeft: `calc(${(entry.depth - 1) * indent + 8} * var(--uilo-unit))`,
+      }"
       @focusin="focusKey = entry.node.key"
       @keydown="onKeydown(entry, $event)"
     >
@@ -434,8 +436,8 @@ const onKeydown = (item: FlatNode, event: KeyboardEvent): void => {
 }
 
 .u-tree__item:focus-visible {
-  outline: 2px solid var(--uilo-color-action-primary);
-  outline-offset: -2px;
+  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-action-primary);
+  outline-offset: calc(-1 * var(--uilo-focus-ring-offset));
 }
 
 .u-tree__item.is-selected {
@@ -456,7 +458,7 @@ const onKeydown = (item: FlatNode, event: KeyboardEvent): void => {
 }
 
 .u-tree__toggle {
-  width: 16px;
+  width: var(--uilo-size-16);
   color: var(--uilo-color-text-secondary);
 }
 
@@ -465,7 +467,7 @@ const onKeydown = (item: FlatNode, event: KeyboardEvent): void => {
 }
 
 .u-tree__spacer {
-  width: 16px;
+  width: var(--uilo-size-16);
 }
 
 .u-tree__icon {
