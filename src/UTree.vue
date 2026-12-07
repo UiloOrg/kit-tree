@@ -30,6 +30,12 @@ export interface TreeNode {
    * @default false
    */
   disabled?: boolean;
+  /**
+   * 是否可选择；为 false 的分支节点点击时仅展开/收起。
+   * @en Whether selectable; non-selectable branch nodes toggle on click.
+   * @default true
+   */
+  selectable?: boolean;
 }
 
 /** 树属性。 */
@@ -50,6 +56,20 @@ export interface Props {
   /** 默认选中的节点键。 */
   defaultSelectedKey?: string;
   /**
+   * 是否多选（不依赖复选框）。
+   * @default false
+   */
+  multiple?: boolean;
+  /** 多选时选中的节点键；传入时受控。 */
+  selectedKeys?: string[];
+  /** 多选时默认选中的节点键。 */
+  defaultSelectedKeys?: string[];
+  /**
+   * ARIA 层级偏移；drill 模式从中间层级渲染时使用。
+   * @default 0
+   */
+  depthOffset?: number;
+  /**
    * 显示复选框。
    * @default false
    */
@@ -63,6 +83,11 @@ export interface Props {
    * @default false
    */
   checkStrictly?: boolean;
+  /**
+   * 勾选模式下点击节点文本也切换勾选。
+   * @default false
+   */
+  checkOnSelect?: boolean;
   /**
    * 每级缩进像素。
    * @default 16
@@ -82,10 +107,28 @@ export interface Emits {
   select: [key: string];
   /** 选中节点变化。 */
   'update:selectedKey': [key: string];
+  /** 多选节点变化。 */
+  'update:selectedKeys': [keys: string[]];
   /** 勾选节点变化。 */
   'update:checkedKeys': [keys: string[]];
   /** 勾选节点变化（含节点）。 */
   'check-change': [keys: string[], node: TreeNode];
+}
+
+/** 树暴露。 */
+export interface Expose {
+  /** 根元素。 */
+  root: HTMLElement | null;
+  /** 聚焦当前可聚焦节点。 */
+  focus: () => void;
+  /** 展开全部可展开节点。 */
+  expandAll: () => void;
+  /** 收起全部节点。 */
+  collapseAll: () => void;
+  /** 切换指定节点展开状态。 */
+  toggle: (key: string) => void;
+  /** 切换指定节点勾选状态。 */
+  toggleCheck: (key: string, value?: boolean) => void;
 }
 
 /** 树插槽。 */
@@ -110,12 +153,20 @@ import { computed, nextTick, ref, watch } from 'vue';
 
 const rawProps = withDefaults(defineProps<Props>(), {
   nodes: () => [],
+  expandedKeys: undefined,
+  selectedKey: undefined,
+  selectedKeys: undefined,
+  checkedKeys: undefined,
   defaultExpandedKeys: () => [],
   defaultExpandAll: false,
   defaultSelectedKey: '',
+  multiple: false,
+  defaultSelectedKeys: () => [],
+  depthOffset: 0,
   checkable: false,
   defaultCheckedKeys: () => [],
   checkStrictly: false,
+  checkOnSelect: false,
   indent: 16,
   emptyText: '',
   label: '',
@@ -169,6 +220,21 @@ watch(
 );
 const resolvedSelectedKey = computed(() => props.selectedKey ?? innerSelected.value);
 
+const innerSelectedKeys = ref<string[]>([...props.defaultSelectedKeys]);
+watch(
+  () => props.selectedKeys,
+  (value) => {
+    if (value !== undefined) innerSelectedKeys.value = [...value];
+  },
+  { deep: true },
+);
+const resolvedSelectedKeys = computed<string[]>(
+  () => props.selectedKeys ?? innerSelectedKeys.value,
+);
+const selectedSet = computed(() => new Set(resolvedSelectedKeys.value));
+const isSelected = (node: TreeNode): boolean =>
+  props.multiple ? selectedSet.value.has(node.key) : resolvedSelectedKey.value === node.key;
+
 const innerChecked = ref<string[]>([...props.defaultCheckedKeys]);
 watch(
   () => props.checkedKeys,
@@ -191,7 +257,7 @@ const flat = computed<FlatNode[]>(() => {
       if (hasChildren && isExpanded) walk(children, depth + 1, node.key);
     }
   };
-  walk(props.nodes, 1);
+  walk(props.nodes, 1 + Math.max(0, props.depthOffset));
   return out;
 });
 
@@ -205,8 +271,12 @@ const tabbableKey = computed(() => {
   if (focusKey.value && flat.value.some((item) => item.node.key === focusKey.value)) {
     return focusKey.value;
   }
-  if (flat.value.some((item) => item.node.key === resolvedSelectedKey.value))
+  if (props.multiple) {
+    const selected = flat.value.find((item) => selectedSet.value.has(item.node.key));
+    if (selected) return selected.node.key;
+  } else if (flat.value.some((item) => item.node.key === resolvedSelectedKey.value)) {
     return resolvedSelectedKey.value;
+  }
   return flat.value[0]?.node.key ?? '';
 });
 
@@ -226,7 +296,21 @@ const toggle = (node: TreeNode): void => {
 };
 
 const select = (node: TreeNode): void => {
-  if (node.disabled) return;
+  if (node.disabled || node.selectable === false) return;
+  if (props.checkable && props.checkOnSelect) {
+    toggleCheck(node, !isChecked(node));
+    emit('select', node.key);
+    return;
+  }
+  if (props.multiple) {
+    const next = selectedSet.value.has(node.key)
+      ? resolvedSelectedKeys.value.filter((key) => key !== node.key)
+      : [...resolvedSelectedKeys.value, node.key];
+    if (props.selectedKeys === undefined) innerSelectedKeys.value = next;
+    emit('update:selectedKeys', next);
+    emit('select', node.key);
+    return;
+  }
   if (resolvedSelectedKey.value !== node.key) {
     if (props.selectedKey === undefined) innerSelected.value = node.key;
     emit('update:selectedKey', node.key);
@@ -258,7 +342,7 @@ const isIndeterminate = (node: TreeNode): boolean => {
   return leaves.some((key) => checked.value.has(key));
 };
 
-const toggleCheck = (node: TreeNode, value: boolean): void => {
+const toggleCheck = (node: TreeNode, value = !isChecked(node)): void => {
   if (node.disabled) return;
   const next = new Set(checked.value);
   const keys = props.checkStrictly ? [node.key] : subtreeKeys(node);
@@ -338,6 +422,43 @@ const handleHorizontalKey = (item: FlatNode, key: string): boolean => {
   return false;
 };
 
+const findNode = (nodes: TreeNode[], key: string): TreeNode | undefined => {
+  for (const node of nodes) {
+    if (node.key === key) return node;
+    const found = node.children ? findNode(node.children, key) : undefined;
+    if (found) return found;
+  }
+  return undefined;
+};
+
+const allExpandable = computed(() => expandableKeys(props.nodes));
+const setExpanded = (keys: string[]): void => {
+  if (props.expandedKeys === undefined) innerExpanded.value = [...keys];
+  emit('update:expandedKeys', [...keys]);
+};
+const expandAll = (): void => setExpanded(allExpandable.value);
+const collapseAll = (): void => setExpanded([]);
+const toggleByKey = (key: string): void => {
+  const node = findNode(props.nodes, key);
+  if (node) toggle(node);
+};
+const toggleCheckByKey = (key: string, value?: boolean): void => {
+  const node = findNode(props.nodes, key);
+  if (node) toggleCheck(node, value);
+};
+
+const rootEl = ref<HTMLElement | null>(null);
+const focus = (): void => itemRefs.get(tabbableKey.value)?.focus();
+
+defineExpose({
+  root: rootEl,
+  focus,
+  expandAll,
+  collapseAll,
+  toggle: toggleByKey,
+  toggleCheck: toggleCheckByKey,
+});
+
 const onKeydown = (item: FlatNode, event: KeyboardEvent): void => {
   const handled =
     handleVerticalKey(event.key) ||
@@ -348,7 +469,15 @@ const onKeydown = (item: FlatNode, event: KeyboardEvent): void => {
 </script>
 
 <template>
-  <ul class="u-tree" role="tree" v-bind="label ? { 'aria-label': label } : {}">
+  <ul
+    ref="rootEl"
+    class="u-tree"
+    role="tree"
+    v-bind="{
+      ...(label ? { 'aria-label': label } : {}),
+      ...(multiple ? { 'aria-multiselectable': 'true' } : {}),
+    }"
+  >
     <li v-if="flat.length === 0" class="u-tree__empty" role="none">
       <slot name="empty">{{ emptyText || locale.common.empty }}</slot>
     </li>
@@ -358,18 +487,18 @@ const onKeydown = (item: FlatNode, event: KeyboardEvent): void => {
       :ref="(element) => setItemRef(entry.node.key, element as Element | null)"
       class="u-tree__item"
       :class="{
-        'is-selected': entry.node.key === resolvedSelectedKey,
+        'is-selected': isSelected(entry.node),
         'is-disabled': entry.node.disabled,
         'is-checked': checkable && isChecked(entry.node),
       }"
       role="treeitem"
       :aria-level="entry.depth"
       :aria-expanded="entry.hasChildren ? entry.expanded : undefined"
-      :aria-selected="entry.node.key === resolvedSelectedKey ? 'true' : 'false'"
+      :aria-selected="isSelected(entry.node) ? 'true' : 'false'"
       :aria-disabled="entry.node.disabled ? 'true' : undefined"
       :tabindex="entry.node.key === tabbableKey ? 0 : -1"
       :style="{
-        paddingLeft: `calc(${(entry.depth - 1) * indent + 8} * var(--uilo-unit))`,
+        paddingLeft: `min(calc(${(entry.depth - 1) * indent + 8} * var(--uilo-unit)), var(--uilo-size-120))`,
       }"
       @focusin="focusKey = entry.node.key"
       @keydown="onKeydown(entry, $event)"
@@ -403,14 +532,18 @@ const onKeydown = (item: FlatNode, event: KeyboardEvent): void => {
         class="u-tree__label"
         tabindex="-1"
         :disabled="entry.node.disabled"
-        @click="select(entry.node)"
+        @click="
+          entry.node.selectable === false && entry.hasChildren
+            ? toggle(entry.node)
+            : select(entry.node)
+        "
       >
         <slot
           name="node"
           :node="entry.node"
           :depth="entry.depth"
           :expanded="entry.expanded"
-          :selected="entry.node.key === resolvedSelectedKey"
+          :selected="isSelected(entry.node)"
           :checked="isChecked(entry.node)"
         >
           {{ entry.node.label }}
@@ -431,12 +564,13 @@ const onKeydown = (item: FlatNode, event: KeyboardEvent): void => {
   display: flex;
   align-items: center;
   gap: var(--uilo-space-1);
+  min-height: max(var(--uilo-row-height-compact), var(--uilo-control-height-touch-min));
   border-radius: var(--uilo-radius-sm);
   font-size: var(--uilo-font-size-13);
 }
 
 .u-tree__item:focus-visible {
-  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-action-primary);
+  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
   outline-offset: calc(-1 * var(--uilo-focus-ring-offset));
 }
 
@@ -458,7 +592,8 @@ const onKeydown = (item: FlatNode, event: KeyboardEvent): void => {
 }
 
 .u-tree__toggle {
-  width: var(--uilo-size-16);
+  width: max(var(--uilo-size-16), var(--uilo-control-height-touch-min));
+  min-height: max(var(--uilo-size-16), var(--uilo-control-height-touch-min));
   color: var(--uilo-color-text-secondary);
 }
 
@@ -467,7 +602,7 @@ const onKeydown = (item: FlatNode, event: KeyboardEvent): void => {
 }
 
 .u-tree__spacer {
-  width: var(--uilo-size-16);
+  width: max(var(--uilo-size-16), var(--uilo-control-height-touch-min));
 }
 
 .u-tree__icon {
@@ -476,7 +611,9 @@ const onKeydown = (item: FlatNode, event: KeyboardEvent): void => {
 
 .u-tree__label {
   flex: 1;
+  min-width: 0;
   padding: var(--uilo-space-1) var(--uilo-space-2);
+  overflow-wrap: anywhere;
   text-align: left;
 }
 
@@ -484,17 +621,12 @@ const onKeydown = (item: FlatNode, event: KeyboardEvent): void => {
   cursor: not-allowed;
 }
 
-.u-tree__label:focus-visible,
-.u-tree__toggle:focus-visible {
-  outline: none;
-}
-
 .u-tree__check {
   display: inline-flex;
 }
 
 .u-tree__check :deep(.u-checkbox) {
-  min-height: 0;
+  min-height: max(0 * var(--uilo-unit), var(--uilo-control-height-touch-min));
 }
 
 .u-tree__empty {
