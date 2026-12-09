@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
+    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+  </picture>
+</p>
+
 # UTree 树
 
 [English](https://github.com/UiloOrg/kit-tree/blob/main/README.md) | 简体中文
@@ -329,21 +336,27 @@ const nodes: TreeNode[] = [
 
 ### 属性
 
-| 属性                   | 类型         | 默认值  | 说明                       |
-| ---------------------- | ------------ | ------- | -------------------------- |
-| `nodes?`               | `TreeNode[]` | `[]`    | 根节点。                   |
-| `expandedKeys?`        | `string[]`   | `—`     | 展开的节点键；传入时受控。 |
-| `defaultExpandedKeys?` | `string[]`   | `[]`    | 默认展开的节点键。         |
-| `defaultExpandAll?`    | `boolean`    | `false` | 默认展开全部节点。         |
-| `selectedKey?`         | `string`     | `—`     | 选中的节点键；传入时受控。 |
-| `defaultSelectedKey?`  | `string`     | `''`    | 默认选中的节点键。         |
-| `checkable?`           | `boolean`    | `false` | 显示复选框。               |
-| `checkedKeys?`         | `string[]`   | `—`     | 勾选的节点键；传入时受控。 |
-| `defaultCheckedKeys?`  | `string[]`   | `[]`    | 默认勾选的节点键。         |
-| `checkStrictly?`       | `boolean`    | `false` | 勾选不联动父子节点。       |
-| `indent?`              | `number`     | `16`    | 每级缩进像素。             |
-| `emptyText?`           | `string`     | `''`    | 空数据文案。               |
-| `label?`               | `string`     | `''`    | 可访问名称。               |
+| 属性                   | 类型         | 默认值  | 说明                                                     |
+| ---------------------- | ------------ | ------- | -------------------------------------------------------- |
+| `nodes?`               | `TreeNode[]` | `[]`    | 根节点。                                                 |
+| `expandedKeys?`        | `string[]`   | `—`     | 展开的节点键；传入时受控。                               |
+| `defaultExpandedKeys?` | `string[]`   | `[]`    | 默认展开的节点键。                                       |
+| `defaultExpandAll?`    | `boolean`    | `false` | 默认展开全部节点。                                       |
+| `selectedKey?`         | `string`     | `—`     | 选中的节点键；传入时受控。                               |
+| `defaultSelectedKey?`  | `string`     | `''`    | 默认选中的节点键。                                       |
+| `multiple?`            | `boolean`    | `false` | 是否多选（不依赖复选框）。                               |
+| `selectedKeys?`        | `string[]`   | `—`     | 多选时选中的节点键；传入时受控。                         |
+| `defaultSelectedKeys?` | `string[]`   | `[]`    | 多选时默认选中的节点键。                                 |
+| `depthOffset?`         | `number`     | `0`     | ARIA 层级偏移；drill 模式从中间层级渲染时使用。          |
+| `indentOffset?`        | `number`     | `0`     | 视觉缩进偏移；drill/columns 已由外部层级承载时抵消缩进。 |
+| `checkable?`           | `boolean`    | `false` | 显示复选框。                                             |
+| `checkedKeys?`         | `string[]`   | `—`     | 勾选的节点键；传入时受控。                               |
+| `defaultCheckedKeys?`  | `string[]`   | `[]`    | 默认勾选的节点键。                                       |
+| `checkStrictly?`       | `boolean`    | `false` | 勾选不联动父子节点。                                     |
+| `checkOnSelect?`       | `boolean`    | `false` | 勾选模式下点击节点文本也切换勾选。                       |
+| `indent?`              | `number`     | `16`    | 每级缩进像素。                                           |
+| `emptyText?`           | `string`     | `''`    | 空数据文案。                                             |
+| `label?`               | `string`     | `''`    | 可访问名称。                                             |
 
 ### 事件
 
@@ -352,8 +365,20 @@ const nodes: TreeNode[] = [
 | `update:expandedKeys` | `[keys: string[]]`                 | 展开状态变化。           |
 | `select`              | `[key: string]`                    | 选中节点。               |
 | `update:selectedKey`  | `[key: string]`                    | 选中节点变化。           |
+| `update:selectedKeys` | `[keys: string[]]`                 | 多选节点变化。           |
 | `update:checkedKeys`  | `[keys: string[]]`                 | 勾选节点变化。           |
 | `check-change`        | `[keys: string[], node: TreeNode]` | 勾选节点变化（含节点）。 |
+
+### 实例方法
+
+| 方法          | 类型                                     | 说明                   |
+| ------------- | ---------------------------------------- | ---------------------- |
+| `root`        | `HTMLElement \| null`                    | 根元素。               |
+| `focus`       | `() => void`                             | 聚焦当前可聚焦节点。   |
+| `expandAll`   | `() => void`                             | 展开全部可展开节点。   |
+| `collapseAll` | `() => void`                             | 收起全部节点。         |
+| `toggle`      | `(key: string) => void`                  | 切换指定节点展开状态。 |
+| `toggleCheck` | `(key: string, value?: boolean) => void` | 切换指定节点勾选状态。 |
 
 ### 插槽
 
@@ -368,10 +393,11 @@ const nodes: TreeNode[] = [
 
 树节点。
 
-| 字段        | 类型         | 默认值  | 说明       |
-| ----------- | ------------ | ------- | ---------- |
-| `key`       | `string`     | `—`     | 唯一键。   |
-| `label`     | `string`     | `—`     | 可见文本。 |
-| `children?` | `TreeNode[]` | `—`     | 子节点。   |
-| `icon?`     | `string`     | `—`     | 图标文本。 |
-| `disabled?` | `boolean`    | `false` | 是否禁用。 |
+| 字段          | 类型         | 默认值  | 说明                                               |
+| ------------- | ------------ | ------- | -------------------------------------------------- |
+| `key`         | `string`     | `—`     | 唯一键。                                           |
+| `label`       | `string`     | `—`     | 可见文本。                                         |
+| `children?`   | `TreeNode[]` | `—`     | 子节点。                                           |
+| `icon?`       | `string`     | `—`     | 图标文本。                                         |
+| `disabled?`   | `boolean`    | `false` | 是否禁用。                                         |
+| `selectable?` | `boolean`    | `true`  | 是否可选择；为 false 的分支节点点击时仅展开/收起。 |

@@ -73,6 +73,43 @@ describe('UTree', () => {
     expect(strict.emitted('update:checkedKeys')?.[0]).toEqual([['root']]);
   });
 
+  it('多选切换 selectedKeys', async () => {
+    const wrapper = mount(UTree, {
+      props: { nodes, multiple: true, defaultExpandedKeys: ['root'] },
+    });
+    const labels = wrapper.findAll('.u-tree__label');
+    await labels[1]!.trigger('click');
+    expect(wrapper.emitted('update:selectedKeys')?.[0]).toEqual([['child']]);
+    await wrapper.setProps({ selectedKeys: ['child'] });
+    await labels[1]!.trigger('click');
+    expect(wrapper.emitted('update:selectedKeys')?.at(-1)).toEqual([[]]);
+  });
+
+  it('checkOnSelect 点击标签切换勾选', async () => {
+    const wrapper = mount(UTree, {
+      props: { nodes, checkable: true, checkOnSelect: true, defaultExpandedKeys: ['root'] },
+    });
+    await wrapper.findAll('.u-tree__label')[0]!.trigger('click');
+    expect(wrapper.emitted('update:checkedKeys')?.[0]?.[0]).toEqual(
+      expect.arrayContaining(['root', 'child']),
+    );
+  });
+
+  it('暴露展开、收起与聚焦方法', async () => {
+    const wrapper = mount(UTree, { props: { nodes } });
+    const vm = wrapper.vm as unknown as {
+      expandAll: () => void;
+      collapseAll: () => void;
+      root: HTMLElement | null;
+    };
+    vm.expandAll();
+    await wrapper.vm.$nextTick();
+    expect(wrapper.emitted('update:expandedKeys')?.at(-1)).toEqual([['root']]);
+    vm.collapseAll();
+    expect(wrapper.emitted('update:expandedKeys')?.at(-1)).toEqual([[]]);
+    expect(vm.root).toBe(wrapper.find('.u-tree').element);
+  });
+
   it('键盘 Enter 选择节点', async () => {
     const wrapper = mount(UTree, { props: { nodes } });
     await wrapper.findAll('[role="treeitem"]')[0]!.trigger('keydown', { key: 'Enter' });

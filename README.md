@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
+    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+  </picture>
+</p>
+
 # UTree Tree
 
 English | [简体中文](https://github.com/UiloOrg/kit-tree/blob/main/README.zh-CN.md)
@@ -329,21 +336,27 @@ const nodes: TreeNode[] = [
 
 ### Props
 
-| Prop                   | Type         | Default | Description                               |
-| ---------------------- | ------------ | ------- | ----------------------------------------- |
-| `nodes?`               | `TreeNode[]` | `[]`    | Root nodes.                               |
-| `expandedKeys?`        | `string[]`   | `—`     | Expanded keys; controlled when provided.  |
-| `defaultExpandedKeys?` | `string[]`   | `[]`    | Default expanded keys.                    |
-| `defaultExpandAll?`    | `boolean`    | `false` | Expand all nodes by default.              |
-| `selectedKey?`         | `string`     | `—`     | Selected key; controlled when provided.   |
-| `defaultSelectedKey?`  | `string`     | `''`    | Default selected key.                     |
-| `checkable?`           | `boolean`    | `false` | Show checkboxes.                          |
-| `checkedKeys?`         | `string[]`   | `—`     | Checked keys; controlled when provided.   |
-| `defaultCheckedKeys?`  | `string[]`   | `[]`    | Default checked keys.                     |
-| `checkStrictly?`       | `boolean`    | `false` | Check nodes without parent-child linkage. |
-| `indent?`              | `number`     | `16`    | Indent in pixels per level.               |
-| `emptyText?`           | `string`     | `''`    | Empty text.                               |
-| `label?`               | `string`     | `''`    | Accessible name.                          |
+| Prop                   | Type         | Default | Description                                                     |
+| ---------------------- | ------------ | ------- | --------------------------------------------------------------- |
+| `nodes?`               | `TreeNode[]` | `[]`    | Root nodes.                                                     |
+| `expandedKeys?`        | `string[]`   | `—`     | Expanded keys; controlled when provided.                        |
+| `defaultExpandedKeys?` | `string[]`   | `[]`    | Default expanded keys.                                          |
+| `defaultExpandAll?`    | `boolean`    | `false` | Expand all nodes by default.                                    |
+| `selectedKey?`         | `string`     | `—`     | Selected key; controlled when provided.                         |
+| `defaultSelectedKey?`  | `string`     | `''`    | Default selected key.                                           |
+| `multiple?`            | `boolean`    | `false` | Enable multiple selection without checkboxes.                   |
+| `selectedKeys?`        | `string[]`   | `—`     | Selected keys for multiple selection; controlled when provided. |
+| `defaultSelectedKeys?` | `string[]`   | `[]`    | Default selected keys for multiple selection.                   |
+| `depthOffset?`         | `number`     | `0`     | ARIA depth offset for drill-in rendering.                       |
+| `indentOffset?`        | `number`     | `0`     | —                                                               |
+| `checkable?`           | `boolean`    | `false` | Show checkboxes.                                                |
+| `checkedKeys?`         | `string[]`   | `—`     | Checked keys; controlled when provided.                         |
+| `defaultCheckedKeys?`  | `string[]`   | `[]`    | Default checked keys.                                           |
+| `checkStrictly?`       | `boolean`    | `false` | Check nodes without parent-child linkage.                       |
+| `checkOnSelect?`       | `boolean`    | `false` | Toggle check state when a node label is clicked.                |
+| `indent?`              | `number`     | `16`    | Indent in pixels per level.                                     |
+| `emptyText?`           | `string`     | `''`    | Empty text.                                                     |
+| `label?`               | `string`     | `''`    | Accessible name.                                                |
 
 ### Events
 
@@ -352,8 +365,20 @@ const nodes: TreeNode[] = [
 | `update:expandedKeys` | `[keys: string[]]`                 | Expanded keys changed.              |
 | `select`              | `[key: string]`                    | Node selected.                      |
 | `update:selectedKey`  | `[key: string]`                    | Selected key changed.               |
+| `update:selectedKeys` | `[keys: string[]]`                 | Multiple selection changed.         |
 | `update:checkedKeys`  | `[keys: string[]]`                 | Checked keys changed.               |
 | `check-change`        | `[keys: string[], node: TreeNode]` | Checked keys changed with the node. |
+
+### Exposed API
+
+| Method        | Type                                     | Description |
+| ------------- | ---------------------------------------- | ----------- |
+| `root`        | `HTMLElement \| null`                    | —           |
+| `focus`       | `() => void`                             | —           |
+| `expandAll`   | `() => void`                             | —           |
+| `collapseAll` | `() => void`                             | —           |
+| `toggle`      | `(key: string) => void`                  | —           |
+| `toggleCheck` | `(key: string, value?: boolean) => void` | —           |
 
 ### Slots
 
@@ -368,10 +393,11 @@ const nodes: TreeNode[] = [
 
 Tree node.
 
-| Field       | Type         | Default | Description       |
-| ----------- | ------------ | ------- | ----------------- |
-| `key`       | `string`     | `—`     | Unique key.       |
-| `label`     | `string`     | `—`     | Visible text.     |
-| `children?` | `TreeNode[]` | `—`     | Child nodes.      |
-| `icon?`     | `string`     | `—`     | Icon text.        |
-| `disabled?` | `boolean`    | `false` | Whether disabled. |
+| Field         | Type         | Default | Description                                                      |
+| ------------- | ------------ | ------- | ---------------------------------------------------------------- |
+| `key`         | `string`     | `—`     | Unique key.                                                      |
+| `label`       | `string`     | `—`     | Visible text.                                                    |
+| `children?`   | `TreeNode[]` | `—`     | Child nodes.                                                     |
+| `icon?`       | `string`     | `—`     | Icon text.                                                       |
+| `disabled?`   | `boolean`    | `false` | Whether disabled.                                                |
+| `selectable?` | `boolean`    | `true`  | Whether selectable; non-selectable branch nodes toggle on click. |

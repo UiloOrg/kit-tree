@@ -70,6 +70,11 @@ export interface Props {
    */
   depthOffset?: number;
   /**
+   * 视觉缩进偏移；drill/columns 已由外部层级承载时抵消缩进。
+   * @default 0
+   */
+  indentOffset?: number;
+  /**
    * 显示复选框。
    * @default false
    */
@@ -148,7 +153,8 @@ export interface Slots {
 
 <script setup lang="ts">
 import { UCheckbox } from '@uilo/kit-checkbox';
-import { useUiloLocale, useComponentProps } from '@uilo/kit-config';
+import { useComponentProps, useInputMode, useUiloLocale } from '@uilo/kit-config';
+import { px } from '@uilo/kit-unit';
 import { computed, nextTick, ref, watch } from 'vue';
 
 const rawProps = withDefaults(defineProps<Props>(), {
@@ -163,6 +169,7 @@ const rawProps = withDefaults(defineProps<Props>(), {
   multiple: false,
   defaultSelectedKeys: () => [],
   depthOffset: 0,
+  indentOffset: 0,
   checkable: false,
   defaultCheckedKeys: () => [],
   checkStrictly: false,
@@ -173,6 +180,10 @@ const rawProps = withDefaults(defineProps<Props>(), {
 });
 const emit = defineEmits<Emits>();
 const props = useComponentProps('UTree', rawProps);
+const inputMode = useInputMode();
+const resolvedIndent = computed(() =>
+  inputMode.value.coarsePointer ? Math.min(props.indent, 20) : props.indent,
+);
 const { locale } = useUiloLocale();
 defineSlots<Slots>();
 
@@ -498,7 +509,7 @@ const onKeydown = (item: FlatNode, event: KeyboardEvent): void => {
       :aria-disabled="entry.node.disabled ? 'true' : undefined"
       :tabindex="entry.node.key === tabbableKey ? 0 : -1"
       :style="{
-        paddingLeft: `min(calc(${(entry.depth - 1) * indent + 8} * var(--uilo-unit)), var(--uilo-size-120))`,
+        paddingLeft: `min(${px(Math.max(0, entry.depth - 1 - props.indentOffset) * resolvedIndent + 8)}, var(--uilo-size-120))`,
       }"
       @focusin="focusKey = entry.node.key"
       @keydown="onKeydown(entry, $event)"
@@ -569,11 +580,6 @@ const onKeydown = (item: FlatNode, event: KeyboardEvent): void => {
   font-size: var(--uilo-font-size-13);
 }
 
-.u-tree__item:focus-visible {
-  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
-  outline-offset: calc(-1 * var(--uilo-focus-ring-offset));
-}
-
 .u-tree__item.is-selected {
   background: var(--uilo-color-bg-accent);
 }
@@ -615,6 +621,28 @@ const onKeydown = (item: FlatNode, event: KeyboardEvent): void => {
   padding: var(--uilo-space-1) var(--uilo-space-2);
   overflow-wrap: anywhere;
   text-align: left;
+}
+
+@media (pointer: coarse) {
+  .u-tree__item {
+    min-height: var(--uilo-size-48);
+  }
+
+  .u-tree__label {
+    padding: var(--uilo-space-2) var(--uilo-space-3);
+    font-size: var(--uilo-font-size-16);
+    line-height: var(--uilo-line-height-snug);
+  }
+}
+
+:global(html[data-uilo-touch] .u-tree__item) {
+  min-height: var(--uilo-size-48);
+}
+
+:global(html[data-uilo-touch] .u-tree__label) {
+  padding: var(--uilo-space-2) var(--uilo-space-3);
+  font-size: var(--uilo-font-size-16);
+  line-height: var(--uilo-line-height-snug);
 }
 
 .u-tree__label:disabled {

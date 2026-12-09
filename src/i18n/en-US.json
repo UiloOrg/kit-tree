@@ -24,5 +24,11 @@
   "examples.BasicDemo": "Basic usage",
   "examples.ControlledDemo": "Controlled expand and select",
   "examples.CheckableDemo": "Checkable and linkage",
-  "examples.StatesDemo": "Custom nodes and empty state"
+  "examples.StatesDemo": "Custom nodes and empty state",
+  "props.multiple": "Enable multiple selection without checkboxes.",
+  "props.selectedKeys": "Selected keys for multiple selection; controlled when provided.",
+  "props.defaultSelectedKeys": "Default selected keys for multiple selection.",
+  "props.depthOffset": "ARIA depth offset for drill-in rendering.",
+  "props.checkOnSelect": "Toggle check state when a node label is clicked.",
+  "events.update:selectedKeys": "Multiple selection changed."
 }
