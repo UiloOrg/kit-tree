@@ -16,7 +16,7 @@
 - 分类：数据展示
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-tree](https://github.com/UiloOrg/kit-tree)
-- 文档：[uilo.dev/zh-CN/components/tree](https://uilo.dev/zh-CN/components/tree)
+- 文档：[uiloorg.github.io/kit/zh-CN/components/tree](https://uiloorg.github.io/kit/zh-CN/components/tree)
 
 ## 安装
 
