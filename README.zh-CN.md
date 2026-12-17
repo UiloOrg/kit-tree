@@ -13,7 +13,7 @@
 
 层级数据的展开、选择与勾选，支持父子联动、键盘导航、空状态与自定义节点。
 
-- 分类：数据展示
+- 分类：数据
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-tree](https://github.com/UiloOrg/kit-tree)
 - 文档：[uiloorg.github.io/kit/zh-CN/components/tree](https://uiloorg.github.io/kit/zh-CN/components/tree)
