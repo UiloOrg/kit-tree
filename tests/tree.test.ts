@@ -1,6 +1,6 @@
 import { UiloConfigProvider, enUS } from '@uilo/kit-config';
 import { mount } from '@vue/test-utils';
-import { h } from 'vue';
+import { h, nextTick } from 'vue';
 import { describe, expect, it } from 'vitest';
 
 import { UTree } from '../src';
@@ -127,5 +127,112 @@ describe('UTree', () => {
       slots: { node: ({ node }: { node: { label: string } }) => `自定义 ${node.label}` },
     });
     expect(custom.find('.u-tree__label').text()).toBe('自定义 根');
+  });
+
+  it('受控展开、选中与勾选键随 props 更新', async () => {
+    const wrapper = mount(UTree, { props: { nodes, checkable: true } });
+    await wrapper.setProps({ expandedKeys: ['root'] });
+    expect(wrapper.findAll('[role="treeitem"]')).toHaveLength(2);
+
+    await wrapper.setProps({ selectedKey: 'child' });
+    expect(wrapper.findAll('[role="treeitem"]')[1]!.attributes('aria-selected')).toBe('true');
+
+    await wrapper.setProps({ checkedKeys: ['child'] });
+    const childInput = wrapper.findAll('input[type="checkbox"]')[1]!;
+    expect((childInput.element as HTMLInputElement).checked).toBe(true);
+  });
+
+  it('暴露方法按 key 切换节点展开与勾选', async () => {
+    const wrapper = mount(UTree, { props: { nodes, checkable: true } });
+    const vm = wrapper.vm as unknown as {
+      toggle: (key: string) => void;
+      toggleCheck: (key: string, value?: boolean) => void;
+    };
+
+    vm.toggle('root');
+    await nextTick();
+    expect(wrapper.emitted('update:expandedKeys')?.at(-1)).toEqual([['root']]);
+    expect(wrapper.findAll('[role="treeitem"]')).toHaveLength(2);
+
+    vm.toggleCheck('child', true);
+    await nextTick();
+    expect(wrapper.emitted('update:checkedKeys')?.at(-1)?.[0]).toEqual(
+      expect.arrayContaining(['root', 'child']),
+    );
+
+    vm.toggle('missing');
+    vm.toggleCheck('missing', true);
+    await nextTick();
+    expect(wrapper.emitted('update:checkedKeys')).toHaveLength(1);
+  });
+
+  it('键盘导航、展开收起与选择', async () => {
+    const wrapper = mount(UTree, { props: { nodes, defaultExpandedKeys: ['root'] } });
+    const items = () => wrapper.findAll('[role="treeitem"]');
+
+    await items()[0]!.trigger('focusin');
+    expect(items()[0]!.attributes('tabindex')).toBe('0');
+
+    await items()[0]!.trigger('keydown', { key: 'ArrowDown' });
+    await nextTick();
+    expect(items()[1]!.attributes('tabindex')).toBe('0');
+
+    await items()[1]!.trigger('keydown', { key: 'ArrowDown' });
+    await items()[1]!.trigger('keydown', { key: 'ArrowUp' });
+    await nextTick();
+    expect(items()[0]!.attributes('tabindex')).toBe('0');
+
+    await items()[0]!.trigger('keydown', { key: 'End' });
+    await nextTick();
+    expect(items()[1]!.attributes('tabindex')).toBe('0');
+
+    await items()[1]!.trigger('keydown', { key: 'Home' });
+    await nextTick();
+    expect(items()[0]!.attributes('tabindex')).toBe('0');
+
+    await items()[0]!.trigger('keydown', { key: 'ArrowLeft' });
+    await nextTick();
+    expect(items()).toHaveLength(1);
+    expect(wrapper.emitted('update:expandedKeys')?.at(-1)).toEqual([[]]);
+
+    await items()[0]!.trigger('keydown', { key: 'ArrowRight' });
+    await nextTick();
+    expect(items()).toHaveLength(2);
+    expect(wrapper.emitted('update:expandedKeys')?.at(-1)).toEqual([['root']]);
+
+    await items()[0]!.trigger('keydown', { key: 'ArrowRight' });
+    await nextTick();
+    expect(items()[1]!.attributes('tabindex')).toBe('0');
+
+    await items()[1]!.trigger('keydown', { key: 'ArrowRight' });
+    await nextTick();
+    expect(items()[1]!.attributes('tabindex')).toBe('0');
+
+    await items()[1]!.trigger('keydown', { key: 'ArrowLeft' });
+    await nextTick();
+    expect(items()[0]!.attributes('tabindex')).toBe('0');
+
+    await items()[0]!.trigger('keydown', { key: ' ' });
+    expect(wrapper.emitted('select')?.at(-1)).toEqual(['root']);
+  });
+
+  it('取消勾选子节点时同步取消父节点', async () => {
+    const wrapper = mount(UTree, {
+      props: {
+        nodes,
+        checkable: true,
+        defaultExpandAll: true,
+        defaultCheckedKeys: ['root', 'child'],
+      },
+    });
+    await wrapper.findAll('input[type="checkbox"]')[1]!.setValue(false);
+    expect(wrapper.emitted('update:checkedKeys')?.at(-1)?.[0]).toEqual([]);
+  });
+
+  it('渲染节点图标', () => {
+    const wrapper = mount(UTree, {
+      props: { nodes: [{ key: 'icon', label: '图标', icon: '★' }] },
+    });
+    expect(wrapper.find('.u-tree__icon').text()).toBe('★');
   });
 });
