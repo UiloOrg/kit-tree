@@ -9,8 +9,6 @@
 
 English | [简体中文](https://github.com/UiloOrg/kit-tree/blob/main/README.zh-CN.md)
 
-> Auto-generated. Edit TSDoc in the component `<script>` block, copy in `src/i18n/*.json`, or `uilo` in `package.json`, then run `pnpm docs:gen`.
-
 Hierarchical data with expand, select and check, parent-child linkage, keyboard navigation, empty state and custom nodes.
 
 - Category: Data

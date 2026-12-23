@@ -9,8 +9,6 @@
 
 [English](https://github.com/UiloOrg/kit-tree/blob/main/README.md) | 简体中文
 
-> 自动生成，请修改组件 `<script>` 块的 TSDoc、`src/i18n/*.json` 文案或 `package.json` 的 `uilo` 后运行 `pnpm docs:gen`。
-
 层级数据的展开、选择与勾选，支持父子联动、键盘导航、空状态与自定义节点。
 
 - 分类：数据
