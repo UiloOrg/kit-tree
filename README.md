@@ -12,7 +12,6 @@ English | [简体中文](https://github.com/UiloOrg/kit-tree/blob/main/README.zh
 Hierarchical data with expand, select and check, parent-child linkage, keyboard navigation, empty state and custom nodes.
 
 - Category: Data
-- Since: 0.1.0
 - Repository: [UiloOrg/kit-tree](https://github.com/UiloOrg/kit-tree)
 - Documentation: [uiloorg.github.io/kit/components/tree](https://uiloorg.github.io/kit/components/tree)
 
