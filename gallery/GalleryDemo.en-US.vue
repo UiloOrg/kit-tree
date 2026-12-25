@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { UTree } from '@uilo/kit-tree';
 
-const nodes = [{ key: 'root', label: '根节点', children: [{ key: 'child', label: '子节点' }] }];
+const nodes = [
+  { key: 'root', label: 'Root node', children: [{ key: 'child', label: 'Child node' }] },
+];
 </script>
 
 <template>
