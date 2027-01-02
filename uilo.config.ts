@@ -11,6 +11,7 @@ export default defineUiloConfig({
       siteId: 'kit',
       sitePath: 'components/tree',
       category: { 'zh-CN': '数据', 'en-US': 'Data' },
+      since: '1.0.1',
       examplesOrder: ['BasicDemo', 'ControlledDemo', 'CheckableDemo', 'StatesDemo'],
       readmeBanner: {
         light: '/brand/uilo-kit-lockup.svg',
